@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>個別相談のご案内</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink: #e8b4c0;
+      --pink-light: #f7edf0;
+      --pink-dark: #c8889a;
+      --brown: #4a3f3f;
+      --brown-light: #7a686e;
+      --cream: #fdf8f9;
+      --white: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Serif JP", "Hiragino Mincho ProN", serif;
+      background: var(--cream);
+      color: var(--brown);
+      line-height: 1.9;
+    }
+
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 60px 24px 80px;
+    }
+
+    /* ヘッダー */
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .header-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--pink-dark);
+      margin-bottom: 16px;
+    }
+
+    .header h1 {
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      font-weight: 600;
+      color: var(--brown);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .header h1 span {
+      color: var(--pink-dark);
+      border-bottom: 1px solid var(--pink);
+      padding-bottom: 2px;
+    }
+
+    .header-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--pink);
+      margin: 0 auto 24px;
+    }
+
+    .header-thanks {
+      font-size: 0.9rem;
+      color: var(--brown-light);
+      line-height: 2;
+    }
+
+    /* セクション */
+    .section {
+      margin-bottom: 48px;
+      animation: fadeUp 0.8s ease 0.2s both;
+    }
+
+    /* メインメッセージ */
+    .message-card {
+      background: var(--white);
+      border: 1px solid #eadde1;
+      border-radius: 24px;
+      padding: 40px 32px;
+      box-shadow: 0 8px 32px rgba(120,90,100,0.06);
+      margin-bottom: 32px;
+    }
+
+    .message-card p {
+      font-size: 1rem;
+      color: var(--brown);
+      line-height: 2.2;
+      margin-bottom: 24px;
+      font-weight: 300;
+    }
+
+    .message-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .message-card .highlight {
+      color: var(--pink-dark);
+      font-weight: 600;
+    }
+
+    .message-card .large {
+      font-size: 1.1rem;
+      font-weight: 600;
+      line-height: 1.9;
+      color: var(--brown);
+    }
+
+    /* 相談内容 */
+    .detail-box {
+      background: var(--pink-light);
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-bottom: 32px;
+    }
+
+    .detail-box h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 20px;
+      letter-spacing: 0.05em;
+    }
+
+    .detail-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .detail-list li {
+      font-size: 0.9rem;
+      color: var(--brown);
+      padding-left: 20px;
+      position: relative;
+      line-height: 1.8;
+    }
+
+    .detail-list li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--pink-dark);
+      font-size: 0.7rem;
+      top: 5px;
+    }
+
+    /* 一言 */
+    .quote-box {
+      border-left: 3px solid var(--pink);
+      padding: 20px 24px;
+      margin-bottom: 32px;
+      background: var(--white);
+      border-radius: 0 16px 16px 0;
+    }
+
+    .quote-box p {
+      font-size: 0.95rem;
+      color: var(--brown-light);
+      line-height: 2;
+      font-weight: 300;
+    }
+
+    .quote-box .name {
+      font-size: 0.8rem;
+      color: var(--pink-dark);
+      margin-top: 12px;
+    }
+
+    /* CTA */
+    .cta {
+      text-align: center;
+      background: linear-gradient(160deg, #fdf0f3 0%, #f7edf0 100%);
+      border-radius: 24px;
+      padding: 48px 32px;
+      animation: fadeUp 0.8s ease 0.4s both;
+    }
+
+    .cta h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--brown);
+      margin-bottom: 12px;
+      line-height: 1.7;
+    }
+
+    .cta p {
+      font-size: 0.88rem;
+      color: var(--brown-light);
+      margin-bottom: 32px;
+      line-height: 2;
+    }
+
+    .btn-calendar {
+      display: inline-block;
+      background: var(--pink-dark);
+      color: white;
+      text-decoration: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 18px 40px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 24px rgba(200,136,154,0.3);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .btn-calendar:hover {
+      background: #b87088;
+      transform: translateY(-2px);
+    }
+
+    .btn-note {
+      font-size: 0.8rem;
+      color: var(--brown-light);
+      margin-top: 12px;
+    }
+
+    /* アニメーション */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { padding: 40px 16px 60px; }
+      .message-card { padding: 28px 20px; }
+      .cta { padding: 36px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- ヘッダー -->
+    <div class="header">
+      <p class="header-label">CONSULTATION</p>
+      <h1>変わりたいのに、<br>変われない。<br>その理由、<span>一緒に見つけませんか。</span></h1>
+      <div class="header-divider"></div>
+      <p class="header-thanks">
+        3日間のメッセージを受け取ってくださり、<br>
+        ありがとうございました。
+      </p>
+    </div>
+
+    <!-- メインメッセージ -->
+    <div class="section">
+      <div class="message-card">
+        <p>
+          新しい一歩を踏み出すとき、<br>
+          誰もが<span class="highlight">「怖い」</span>と感じます。<br>
+          それは、弱さではありません。<br>
+          変わろうとしている証です。
+        </p>
+        <p>
+          でも、もしあなたが<br>
+          「抜け出したい」と思いながら、<br>
+          何度も同じ場所に戻ってきているなら——
+        </p>
+        <p class="large">
+          それは、あなたの努力が足りないのではなく、<br>
+          ただ、<span class="highlight">「自分の本音」に<br>まだ気づいていないだけ</span>かもしれません。
+        </p>
+      </div>
+
+      <div class="detail-box">
+        <h2>📋 30分の個別相談でできること</h2>
+        <ul class="detail-list">
+          <li>今、何が自分の足を引っ張っているのかを一緒に整理する</li>
+          <li>「変わりたいのに動けない」その理由を言葉にする</li>
+          <li>これからどんな自分でいたいか、を静かに考える時間を持つ</li>
+          <li>必要であれば、講座についてもお伝えします</li>
+        </ul>
+      </div>
+
+      <div class="quote-box">
+        <p>
+          相談の中で、受講を促すことはありません。<br><br>
+          なぜなら、選択するのはあなた自身だから。<br>
+          私にできるのは、あなたが自分で選べるように、<br>
+          ただ、一緒に考えることだけです。
+        </p>
+        <p class="name">— Yukie</p>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="cta">
+      <h2>まず、話してみてください。</h2>
+      <p>
+        予約は無料です。<br>
+        気が向いたときに、気軽にどうぞ。
+      </p>
+      <a href="https://calendar.app.google/g64gnLunvuiVgE7R9" class="btn-calendar">📅 無料相談を予約する</a>
+      <p class="btn-note">※ Googleカレンダーの予約ページに移動します</p>
+    </div>
+
+  </div>
+</body>
+</html>
